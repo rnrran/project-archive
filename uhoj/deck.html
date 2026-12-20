@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>UHOJ: deck portofolio</title>
+<script>(function(){var q=new URLSearchParams(location.search).get('lang'),s;try{s=localStorage.getItem('uhoj-lang')||localStorage.getItem('lang')}catch(e){}
+document.documentElement.lang=(q==='en'||q==='id')?q:(s==='en'?'en':'id')})()</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Schibsted+Grotesk:wght@400;500;600;800&display=swap" rel="stylesheet">
+<style>:root{--paper:#F4F6F3;--card:#FFFFFF;--ink:#0F1A14;--muted:#4A5A50;--line:#D3DBD4;--green:#0B6B3A;--night:#0C1F15;--mist:#A9BFB1;--gold:#F2C94C;--red:#B3261E;
+--sans:'Schibsted Grotesk',system-ui,sans-serif;--mono:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,monospace;--ease:cubic-bezier(.23,1,.32,1)}
+*{box-sizing:border-box;margin:0;padding:0}
+.v{display:inline-flex;align-items:center;gap:.5em;font-family:var(--mono);font-weight:600;font-size:.85em;line-height:1;padding:.45em .7em;border-radius:6px;white-space:nowrap}
+.v-ac{color:#0B6B3A;background:#E2F1E8}.v-wa{color:#A61B1B;background:#FBE7E5}.v-tle{color:#7A4B00;background:#FCEFCF}.v-re{color:#8A3B12;background:#FAE8DD}.v-ce{color:#31485C;background:#E4EBF1}.v-pac{color:#155E75;background:#DFF1F5}.v-pd{color:#4A5A50;background:#EAEDEA}
+.code{font:400 .9em/1.7 var(--mono);background:var(--night);color:var(--paper);border-radius:10px;padding:1.1em 1.3em;overflow-x:auto;white-space:pre;tab-size:4}
+.code .k{color:var(--gold)}.code .s{color:#8FD6A9}.code .c{color:#8AA596}
+.shot{border:2px solid var(--ink);border-radius:12px;overflow:hidden;background:var(--card)}
+.shot .bar{font:600 .75em/1 var(--mono);color:var(--muted);padding:.9em 1.1em;border-bottom:2px solid var(--ink);display:flex;justify-content:space-between;gap:1em}
+.shot .ph{aspect-ratio:16/10;display:grid;place-content:center;text-align:center;gap:.5em;padding:1.5em;color:var(--muted);background:repeating-linear-gradient(0deg,transparent 0 31px,#E8EDE8 31px 32px),repeating-linear-gradient(90deg,transparent 0 31px,#E8EDE8 31px 32px),var(--card)}
+.shot .ph b{color:var(--ink)}
+.shot img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top}
+.run{display:flex;gap:6px}.run i{flex:1;height:10px;border-radius:2px;background:var(--line)}.run i.on{background:var(--green)}
+/* === FIXED 16:9 STAGE (viewport-base.css, unmodified) === */
+/* ===========================================
+   FIXED 16:9 STAGE: MANDATORY BASE STYLES
+   Include this ENTIRE file in every presentation.
+   Slides are authored at 1920×1080 and scaled as a whole.
+   =========================================== */
+
+/* 1. Lock the browser viewport */
+html,
+body {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    overflow: hidden;
+    background: var(--stage-bg, #000);
+}
+
+/* 2. Full-window deck viewport */
+.deck-viewport {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    background: var(--stage-bg, #000);
+}
+
+/* 3. Fixed 16:9 design canvas.
+   JavaScript sets transform: translate(...) scale(...). */
+.deck-stage {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 1920px;
+    height: 1080px;
+    overflow: hidden;
+    transform-origin: 0 0;
+    background: var(--slide-bg, #fff);
+}
+
+/* 4. Slides stack inside the fixed stage.
+   Content must be laid out at 1920×1080, not reflowed per device. */
+.slide {
+    position: absolute;
+    inset: 0;
+    width: 1920px;
+    height: 1080px;
+    overflow: hidden;
+    display: block;
+    visibility: hidden;
+    opacity: 0;
+    pointer-events: none;
+    background: var(--slide-bg, #fff);
+}
+
+.slide.active,
+.slide.visible {
+    visibility: visible;
+    opacity: 1;
+    pointer-events: auto;
+    z-index: 1;
+}
+
+/* 5. Keep media inside authored slide bounds */
+img,
+video,
+canvas,
+svg {
+    max-width: 100%;
+    max-height: 100%;
+}
+
+/* 6. Presentation chrome stays outside the slide design system */
+.deck-controls {
+    position: fixed;
+    left: 50%;
+    bottom: 22px;
+    transform: translateX(-50%);
+    z-index: 1000;
+}
+
+/* 7. Print one fixed-size slide per page */
+@media print {
+    html,
+    body {
+        width: 1920px;
+        height: auto;
+        overflow: visible;
+        background: #fff;
+    }
+
+    .deck-viewport {
+        position: static;
+        overflow: visible;
+        background: #fff;
+    }
+
+    .deck-stage {
+        position: static;
+        width: auto;
+        height: auto;
+        transform: none !important;
+        background: none;
+    }
+
+    .slide {
+        position: relative;
+        display: block !important;
+        visibility: visible !important;
+        opacity: 1 !important;
+        pointer-events: auto !important;
+        width: 1920px;
+        height: 1080px;
+        break-after: page;
+        page-break-after: always;
+    }
+
+    .slide:last-child {
+        break-after: auto;
+        page-break-after: auto;
+    }
+
+    .deck-controls {
+        display: none !important;
+    }
+}
+
+/* 8. Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.2s !important;
+    }
+}
+
+
+
+:root{--stage-bg:var(--paper);--slide-bg:var(--paper)}
+body{font-family:var(--sans);color:var(--ink)}
+.slide{padding:96px 110px 110px;display:flex;flex-direction:column;justify-content:center;gap:48px}
+.slide.dark{background:var(--night);color:var(--paper)}
+h1{font-weight:800;font-size:128px;line-height:1.02;letter-spacing:-.025em}
+h2{font-weight:800;font-size:72px;line-height:1.08;letter-spacing:-.02em;text-wrap:balance}
+p,li{font-size:32px;line-height:1.5}
+.sub{color:var(--mist);max-width:940px}
+.cover{justify-content:space-between}
+.cover .id{display:flex;gap:28px;align-items:center;font-size:30px;font-weight:600}
+.cover img{width:112px;height:134px;object-fit:contain;background:#fff;border-radius:14px;padding:10px}
+.cover h1 span{color:var(--gold)}.cover .sub{margin-top:32px}
+.cover .run{gap:14px}.cover .run i{height:56px;background:#1E3A2A;border-radius:6px}.cover .run i.on{background:var(--gold)}
+.split{display:grid;grid-template-columns:600px 1fr;gap:72px;align-items:center}
+.split ul{list-style:none;margin-top:36px}.split li{border-top:2px solid var(--line);padding:18px 0}
+.split .shot{font-size:22px}
+.arch img{height:660px;width:100%;object-fit:contain}
+.arch p{color:var(--muted)}
+.hud{position:fixed;left:0;right:0;bottom:0;z-index:5;display:flex;gap:12px;align-items:center;padding:8px 12px;background:var(--card);border-top:1px solid var(--line)}
+.hud a,.hud button{font:600 14px var(--sans);min-width:44px;min-height:44px;padding:0 14px;display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);text-decoration:none;cursor:pointer;transition:transform 140ms var(--ease)}
+.hud button:active{transform:scale(.97)}.hud .run{flex:1}.hud span{font:600 14px var(--mono);white-space:nowrap}
+:focus-visible{outline:3px solid var(--green);outline-offset:2px}
+.deck-viewport{bottom:61px}
+.slide.enter>*{animation:in 260ms var(--ease) both}.slide.enter>:nth-child(2){animation-delay:50ms}.slide.enter>:nth-child(3){animation-delay:90ms}
+@keyframes in{from{opacity:0;transform:translateY(10px)}}
+@media (prefers-reduced-motion:reduce){.slide.enter>*{animation:none}.hud button{transition:none}}
+/* HP potret: slide disusun ulang dan digulir, bukan diperkecil. */
+@media screen and (max-width:700px) and (orientation:portrait){
+html,body{height:auto;overflow:auto}
+.deck-viewport{position:static;overflow:visible;padding-bottom:61px}
+.deck-stage{position:static;width:auto;height:auto;transform:none!important}
+.slide{position:static;width:auto;height:auto;min-height:calc(100svh - 61px);visibility:visible;opacity:1;pointer-events:auto;padding:40px 20px;gap:28px}
+h1{font-size:44px}h2{font-size:32px}p,li{font-size:17px}
+.cover .id{font-size:16px;gap:14px}.cover img{width:56px;height:67px;padding:5px;border-radius:8px}.cover .sub{margin-top:16px}.cover .run{gap:6px}.cover .run i{height:28px}
+.split{grid-template-columns:1fr;gap:28px}.split .shot{font-size:14px}.split ul{margin-top:20px}.split li{padding:10px 0}
+.arch .wide{display:none}
+.hud .step,.hud .run,.hud span{display:none}}
+.slide .tall{display:none}
+@media screen and (max-width:700px) and (orientation:portrait){.arch img.tall{display:block;max-height:none}}
+@media print{.hud{display:none}.slide>*{animation:none!important}}
+
+.shot img{aspect-ratio:auto;height:auto;object-fit:contain}
+.slide.kelas{padding:52px 90px 44px;gap:28px}.head{display:flex;justify-content:space-between;align-items:baseline}.head p{font-size:24px;color:var(--muted)}
+.photos{display:grid;grid-template-columns:repeat(2,1fr);gap:24px 40px}
+.photos figure{display:grid;grid-template-columns:540px 1fr;gap:24px;align-items:center}
+.photos img{width:540px;height:405px;object-fit:cover;border-radius:14px}
+.photos figcaption{font-size:28px;line-height:1.35;font-weight:600}
+.by{font-size:30px;line-height:1.5}.cover .by{margin-top:32px}.by a{color:var(--gold)}
+.cover .wait,.wait{margin-top:20px;font-family:var(--mono);font-size:24px}
+.cards{display:grid;gap:28px;grid-template-columns:repeat(2,1fr)}.cards.n3{grid-template-columns:repeat(3,1fr)}
+.cards>div{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:36px}
+.cards h3{font-size:40px;line-height:1.2;margin-bottom:12px}
+.verdicts{display:flex;gap:16px}
+.lead{margin-top:28px;font-weight:600;color:var(--green)}.split .lead+ul{margin-top:20px}.fine{margin-top:20px;font-size:24px;color:var(--muted)}
+.slide.enter>.L>*{animation:in 260ms var(--ease) both}.slide.enter>.L>:nth-child(2){animation-delay:50ms}.slide.enter>.L>:nth-child(3){animation-delay:90ms}
+.hud .lang{margin-left:4px}.hud .lang button{min-width:44px}
+@media screen and (max-width:700px) and (orientation:portrait){.cards,.cards.n3{grid-template-columns:1fr;gap:12px}.cards>div{padding:16px}.cards h3{font-size:20px}
+.cover .wait,.wait{font-size:13px}.by{font-size:15px}.cover .by{margin-top:16px}.slide.kelas{padding:40px 20px;gap:20px}.head{display:block}.head p{font-size:14px;margin-top:6px}.photos{grid-template-columns:1fr;gap:20px}.photos figure{grid-template-columns:1fr;gap:8px}.photos img{width:100%;height:auto;aspect-ratio:4/3}.photos figcaption{font-size:15px}.lead{margin-top:16px}.fine{font-size:14px}.verdicts{flex-wrap:wrap}.hud .lang{margin-left:auto}}
+@media (prefers-reduced-motion:reduce){.slide.enter>.L>*{animation:none}}
+.L{display:contents}html[lang="id"] .L[data-l="en"],html[lang="en"] .L[data-l="id"]{display:none!important}
+.lang{display:inline-flex;gap:4px}.lang button{font:600 14px var(--sans);min-width:44px;min-height:44px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);cursor:pointer}
+.lang button[aria-pressed="true"]{background:var(--green);border-color:var(--green);color:#fff}
+</style>
+</head>
+<body data-title-id="UHOJ: deck portofolio" data-title-en="UHOJ: portfolio deck">
+<div class="deck-viewport"><main class="deck-stage" id="stage">
+<section class="slide dark cover" data-aria-id="Slide 1: sampul" data-aria-en="Slide 1: cover"><div class="L" data-l="id" lang="id"><div class="id"><img src="assets/logo.png" alt="Lambang Universitas Hasanuddin"><span>Teknik Informatika, Universitas Hasanuddin</span></div><div><h1>Unhas Online Judge <span>(UHOJ)</span></h1><p class="sub">Latihan, tes penilaian, dan ujian pemrograman yang kodenya dijalankan dan dinilai di server.</p><p class="by"><b>Randy Kamal</b><br>Asisten Mata Kuliah Pemrograman Script dan Pemrograman Berbasis Objek</p><p class="sub wait">Di-hosting lokal di Lab Ubicon.</p></div><div class="run" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></div></div><div class="L" data-l="en" lang="en"><div class="id"><img src="assets/logo.png" alt="Universitas Hasanuddin crest"><span>Informatics Engineering, Universitas Hasanuddin</span></div><div><h1>Unhas Online Judge <span>(UHOJ)</span></h1><p class="sub">Programming practice, assessment tests, and exams, with code run and graded on the server.</p><p class="by"><b>Randy Kamal</b><br>Teaching Assistant, Script Programming and Object-Oriented Programming</p><p class="sub wait">Hosted locally in the Ubicon Lab.</p></div><div class="run" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></div></div></section>
+<section class="slide " data-aria-id="Slide 2: masalah" data-aria-en="Slide 2: the problem"><div class="L" data-l="id" lang="id"><h2>Satu kelas, banyak program yang harus dijalankan</h2><div class="cards n4"><div><h3>Kumpulkan</h3><p>Berkas kode dari tiap peserta, untuk tiap soal.</p></div><div><h3>Jalankan</h3><p>Satu per satu, dengan masukan yang sama.</p></div><div><h3>Cocokkan</h3><p>Keluaran dibandingkan dengan jawaban yang benar.</p></div><div><h3>Catat</h3><p>Nilai dipindahkan ke rekap.</p></div></div></div><div class="L" data-l="en" lang="en"><h2>One class, a lot of programs to run</h2><div class="cards n4"><div><h3>Collect</h3><p>Code files from every student, for every problem.</p></div><div><h3>Run</h3><p>One at a time, with the same input.</p></div><div><h3>Compare</h3><p>Check each output against the right answer.</p></div><div><h3>Record</h3><p>Copy the grades into a score sheet.</p></div></div></div></section>
+<section class="slide " data-aria-id="Slide 3: safe exam browser" data-aria-en="Slide 3: safe exam browser"><div class="L" data-l="id" lang="id"><div class="split"><div><h2>Mendukung Safe Exam Browser dan membuat konfigurasinya</h2><p class="lead">Alasan utama UHOJ dipakai.</p><ul><li>Admin mengisi alamat server dan password keluar</li><li>UHOJ membuat berkas <b>.seb</b></li><li>Komputer ujian membukanya dalam mode terkunci</li></ul><p class="fine">Pengawasan tetap di tangan dosen.</p></div><figure class="shot"><div class="bar"><span>/admin/safe-exam-browser</span><span>data demo</span></div><img src="assets/adm-14-safe-exam-browser.png" alt="Halaman Safe Exam Browser di panel admin"></figure></div></div><div class="L" data-l="en" lang="en"><div class="split"><div><h2>Supports Safe Exam Browser and generates its configuration</h2><p class="lead">The main reason UHOJ is used.</p><ul><li>The admin enters the server address and a quit password</li><li>UHOJ creates a <b>.seb</b> file</li><li>The exam computer opens it in locked mode</li></ul><p class="fine">Supervision stays with the lecturer.</p></div><figure class="shot"><div class="bar"><span>/admin/safe-exam-browser</span><span>demo data</span></div><img src="assets/adm-14-safe-exam-browser.png" alt="Safe Exam Browser page in the admin panel"></figure></div></div></section>
+<section class="slide kelas" data-aria-id="Slide 4: dipakai di kelas" data-aria-en="Slide 4: used in class"><div class="L" data-l="id" lang="id"><div class="head"><h2>Dipakai di kelas</h2><p>Data peserta diburamkan</p></div><div class="photos"><figure><img src="assets/suasana-ujian-lab.jpg" alt="Peserta ujian mengerjakan di komputer lab, dengan layar peringkat di depan kelas" style="object-position:50% 50%"><figcaption>Ujian Pemrograman Berbasis Objek di Lab Ubicon</figcaption></figure><figure><img src="assets/ujian-script-lab.jpg" alt="Peserta ujian di depan komputer lab, menghadap layar depan yang menampilkan peringkat" style="object-position:70% 50%"><figcaption>Ujian Pemrograman Script di Lab Ubicon</figcaption></figure><figure><img src="assets/ujian-pemrograman-script-peringkat.jpg" alt="Layar kelas menampilkan grafik peringkat UHOJ untuk ujian Pemrograman Script" style="object-position:50% 50%"><figcaption>Peringkat ujian Pemrograman Script di layar kelas</figcaption></figure><figure><img src="assets/ujian-pbo-peringkat.jpg" alt="Layar kelas menampilkan grafik peringkat UHOJ untuk ujian Pemrograman Berbasis Objek" style="object-position:50% 50%"><figcaption>Peringkat ujian Pemrograman Berbasis Objek di layar kelas</figcaption></figure></div></div><div class="L" data-l="en" lang="en"><div class="head"><h2>Used in class</h2><p>Participant data is blurred</p></div><div class="photos"><figure><img src="assets/suasana-ujian-lab.jpg" alt="Students taking an exam on lab computers, with a ranking screen at the front of the room" style="object-position:50% 50%"><figcaption>Object-Oriented Programming exam in the Ubicon Lab</figcaption></figure><figure><img src="assets/ujian-script-lab.jpg" alt="Students at lab computers, facing a front screen that shows the ranking" style="object-position:70% 50%"><figcaption>Script Programming exam in the Ubicon Lab</figcaption></figure><figure><img src="assets/ujian-pemrograman-script-peringkat.jpg" alt="Classroom screen showing the UHOJ ranking chart for the Script Programming exam" style="object-position:50% 50%"><figcaption>Script Programming exam ranking on the classroom screen</figcaption></figure><figure><img src="assets/ujian-pbo-peringkat.jpg" alt="Classroom screen showing the UHOJ ranking chart for the Object-Oriented Programming exam" style="object-position:50% 50%"><figcaption>Object-Oriented Programming exam ranking on the classroom screen</figcaption></figure></div></div></section>
+<section class="slide " data-aria-id="Slide 5: cara kerja" data-aria-en="Slide 5: how it works"><div class="L" data-l="id" lang="id"><h2>Dari kiriman sampai nilai</h2><div class="cards n4"><div><h3>1. Kirim</h3><p>Mahasiswa mengirim kode dari browser.</p></div><div><h3>2. Antre</h3><p>Kiriman masuk antrean penilaian.</p></div><div><h3>3. Jalankan</h3><p>Server menjalankan kode terhadap test case.</p></div><div><h3>4. Hasil</h3><p>Verdict dan skor tampil.</p></div></div><p class="verdicts"><span class="v v-ac">AC</span> <span class="v v-wa">WA</span> <span class="v v-tle">TLE</span> <span class="v v-re">RE</span> <span class="v v-ce">CE</span></p></div><div class="L" data-l="en" lang="en"><h2>From submission to score</h2><div class="cards n4"><div><h3>1. Submit</h3><p>A student submits code from the browser.</p></div><div><h3>2. Queue</h3><p>The submission joins the judging queue.</p></div><div><h3>3. Run</h3><p>The server runs the code against test cases.</p></div><div><h3>4. Result</h3><p>The verdict and score appear.</p></div></div><p class="verdicts"><span class="v v-ac">AC</span> <span class="v v-wa">WA</span> <span class="v v-tle">TLE</span> <span class="v v-re">RE</span> <span class="v v-ce">CE</span></p></div></section>
+<section class="slide " data-aria-id="Slide 6: mahasiswa" data-aria-en="Slide 6: students"><div class="L" data-l="id" lang="id"><div class="split"><div><h2>Yang dipakai mahasiswa</h2><ul><li>Soal dan editor kode di browser</li><li>C, C++, Java, Python 3, Go, JavaScript</li><li>Verdict tiap kiriman dan peringkat contest</li></ul></div><figure class="shot"><div class="bar"><span>/problem</span><span>data demo</span></div><img src="assets/mhs-05-editor.png" alt="Halaman soal dengan editor kode"></figure></div></div><div class="L" data-l="en" lang="en"><div class="split"><div><h2>What students use</h2><ul><li>Problems and a code editor in the browser</li><li>C, C++, Java, Python 3, Go, JavaScript</li><li>A verdict for each submission, and contest rankings</li></ul></div><figure class="shot"><div class="bar"><span>/problem</span><span>demo data</span></div><img src="assets/mhs-05-editor.png" alt="Problem page with the code editor"></figure></div></div></section>
+<section class="slide " data-aria-id="Slide 7: dosen" data-aria-en="Slide 7: lecturers"><div class="L" data-l="id" lang="id"><div class="split"><div><h2>Yang dipakai dosen dan asisten</h2><ul><li>Impor akun dan soal</li><li>Contest dengan password atau rentang IP</li><li>Unduh nilai (XLSX) dan jawaban yang diterima (ZIP)</li></ul></div><figure class="shot"><div class="bar"><span>/contest</span><span>data demo</span></div><img src="assets/mhs-12-rank-oi.png" alt="Peringkat contest OI dengan data demo"></figure></div></div><div class="L" data-l="en" lang="en"><div class="split"><div><h2>What lecturers and assistants use</h2><ul><li>Account and problem import</li><li>Contests with a password or an IP range</li><li>Score (XLSX) and accepted answer (ZIP) downloads</li></ul></div><figure class="shot"><div class="bar"><span>/contest</span><span>demo data</span></div><img src="assets/mhs-12-rank-oi.png" alt="OI contest ranking with demo data"></figure></div></div></section>
+<section class="slide " data-aria-id="Slide 8: penilaian" data-aria-en="Slide 8: grading"><div class="L" data-l="id" lang="id"><h2>Dua cara menilai</h2><div class="cards n2"><div><h3>ACM</h3><p>Soal diterima atau tidak. Kiriman salah sebelum diterima menambah penalti waktu.</p></div><div><h3>OI</h3><p>Skor dihitung per test case. Yang dipakai adalah skor kiriman terakhir.</p></div></div></div><div class="L" data-l="en" lang="en"><h2>Two ways to grade</h2><div class="cards n2"><div><h3>ACM</h3><p>A problem is accepted or it is not. Wrong submissions before acceptance add a time penalty.</p></div><div><h3>OI</h3><p>Each test case earns points. The score of the last submission counts.</p></div></div></div></section>
+<section class="slide " data-aria-id="Slide 9: paket soal" data-aria-en="Slide 9: problem sets"><div class="L" data-l="id" lang="id"><h2>Paket soal yang disusun untuk dua mata kuliah</h2><div class="cards n2"><div><h3>Pemrograman Berbasis Objek</h3><p>Java, untuk latihan dan ujian.</p></div><div><h3>Pemrograman Script</h3><p>Python, untuk latihan dan ujian.</p></div></div><p>Disusun dalam bahasa Indonesia dan siap diimpor.</p></div><div class="L" data-l="en" lang="en"><h2>Problem sets written for two courses</h2><div class="cards n2"><div><h3>Object-Oriented Programming</h3><p>Java, for practice and exams.</p></div><div><h3>Script Programming</h3><p>Python, for practice and exams.</p></div></div><p>Written in Indonesian and ready to import.</p></div></section>
+<section class="slide arch" data-aria-id="Slide 10: di balik layar" data-aria-en="Slide 10: behind the scenes"><div class="L" data-l="id" lang="id"><h2>Empat layanan dalam satu Docker Compose</h2><img src="assets/arsitektur-deck.svg" alt="Arsitektur ringkas: browser ke oj-backend, yang memakai oj-postgres, oj-redis, dan oj-judge"><p>Integrasi yang tersedia: pemantauan galat (Sentry) dan analitik kunjungan (Google Analytics).</p></div><div class="L" data-l="en" lang="en"><h2>Four services in one Docker Compose file</h2><img src="assets/arsitektur-deck-en.svg" alt="Architecture overview: the browser connects to oj-backend, which uses oj-postgres, oj-redis, and oj-judge"><p>Available integrations: error monitoring (Sentry) and visitor analytics (Google Analytics).</p></div></section>
+<section class="slide " data-aria-id="Slide 11: asal" data-aria-en="Slide 11: origin"><div class="L" data-l="id" lang="id"><h2>Berdiri di atas proyek terbuka</h2><div class="cards n2"><div><h3>Dari QingdaoU/OnlineJudge</h3><p>Mesin penilaian, aturan ACM dan OI, contest, peringkat, panel admin. Lisensi MIT.</p></div><div><h3>Ditambahkan UHOJ</h3><p>Penyesuaian untuk Unhas, pembuat berkas Safe Exam Browser, paket soal berbahasa Indonesia, dan susunan pemasangan.</p></div></div></div><div class="L" data-l="en" lang="en"><h2>Built on an open-source project</h2><div class="cards n2"><div><h3>From QingdaoU/OnlineJudge</h3><p>The judging engine, ACM and OI rules, contests, rankings, and admin panel. MIT license.</p></div><div><h3>Added by UHOJ</h3><p>Unhas customisation, the Safe Exam Browser file generator, Indonesian problem sets, and the deployment setup.</p></div></div></div></section>
+<section class="slide dark" data-aria-id="Slide 12: penutup" data-aria-en="Slide 12: closing"><div class="L" data-l="id" lang="id"><h2>Sejauh ini dan berikutnya</h2><p class="sub"><b>Sejauh ini:</b> dipakai untuk ujian dan tes penilaian Pemrograman Script dan Pemrograman Berbasis Objek.</p><p class="sub"><b>Rencana:</b> diarahkan untuk dipakai lab atau program studi.</p><p class="by"><b>Randy Kamal</b><br>Asisten Mata Kuliah Pemrograman Script dan Pemrograman Berbasis Objek<br><a href="https://github.com/rnrran">github.com/rnrran</a></p></div><div class="L" data-l="en" lang="en"><h2>So far and next</h2><p class="sub"><b>So far:</b> used for exams and assessment tests in Script Programming and Object-Oriented Programming.</p><p class="sub"><b>Plan:</b> to be used more widely, by the lab or the study program.</p><p class="by"><b>Randy Kamal</b><br>Teaching Assistant, Script Programming and Object-Oriented Programming<br><a href="https://github.com/rnrran">github.com/rnrran</a></p></div></section>
+</main></div>
+<nav class="hud" data-aria-id="Navigasi slide" data-aria-en="Slide navigation"><a href="index.html" data-keep="index.html">Menu</a><button class="step" id="prev" type="button" data-id="Sebelumnya" data-en="Previous">Sebelumnya</button><div class="run" id="bar" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><span id="pg">1 / 12</span><button class="step" id="next" type="button" data-id="Berikutnya" data-en="Next">Berikutnya</button><span class="lang" role="group" data-aria-id="Bahasa" data-aria-en="Language"><button type="button" value="en" lang="en">EN</button><button type="button" value="id" lang="id">ID</button></span></nav>
+<script>
+const stage=document.getElementById('stage'),slides=[...document.querySelectorAll('.slide')],cells=[...document.querySelectorAll('#bar i')],
+narrow=matchMedia('(max-width:700px) and (orientation:portrait)'),seen=new Set();let i=0;
+function fit(){if(narrow.matches){stage.style.transform='';return}const h=innerHeight-61,f=Math.min(innerWidth/1920,h/1080);stage.style.transform=`translate(${(innerWidth-1920*f)/2}px,${(h-1080*f)/2}px) scale(${f})`}
+function go(n){i=Math.max(0,Math.min(n,slides.length-1));slides.forEach((s,k)=>{s.classList.toggle('active',k===i);s.classList.remove('enter')});if(!seen.has(i)){seen.add(i);slides[i].classList.add('enter')}cells.forEach((c,k)=>c.classList.toggle('on',k<=i));document.getElementById('pg').textContent=(i+1)+' / '+slides.length;history.replaceState(null,'','#'+(i+1))}
+document.getElementById('prev').onclick=()=>go(i-1);document.getElementById('next').onclick=()=>go(i+1);
+addEventListener('keydown',e=>{if(narrow.matches||e.target.closest('a,button'))return;if(['ArrowRight','ArrowDown','PageDown',' '].includes(e.key)){e.preventDefault();go(i+1)}else if(['ArrowLeft','ArrowUp','PageUp'].includes(e.key)){e.preventDefault();go(i-1)}else if(e.key==='Home')go(0);else if(e.key==='End')go(slides.length-1)});
+let x=null;addEventListener('touchstart',e=>x=e.touches[0].clientX,{passive:true});addEventListener('touchend',e=>{if(x===null||narrow.matches)return;const d=e.changedTouches[0].clientX-x;x=null;if(Math.abs(d)>50)go(i+(d<0?1:-1))});
+addEventListener('resize',fit);addEventListener('hashchange',()=>go((parseInt(location.hash.slice(1))||1)-1));fit();go((parseInt(location.hash.slice(1))||1)-1);
+</script>
+<script>(function(){var h=document.documentElement;function set(l){h.lang=l;try{localStorage.setItem('uhoj-lang',l)}catch(e){}
+var u=new URL(location.href);u.searchParams.set('lang',l);history.replaceState(null,'',u)
+document.querySelectorAll('[data-en]').forEach(function(e){e.textContent=e.dataset[l]})
+document.querySelectorAll('[data-aria-en]').forEach(function(e){e.setAttribute('aria-label',e.getAttribute('data-aria-'+l))})
+document.querySelectorAll('[data-keep]').forEach(function(e){e.href=e.dataset.keep+'?lang='+l})
+document.querySelectorAll('.lang button').forEach(function(b){b.setAttribute('aria-pressed',b.value===l)})
+document.title=document.body.getAttribute('data-title-'+l)}
+document.querySelectorAll('.lang button').forEach(function(b){b.onclick=function(){set(b.value)}});set(h.lang)})()</script>
+</body>
+</html>

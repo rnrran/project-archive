@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>UHOJ: deck dan panduan</title>
+<script>(function(){var q=new URLSearchParams(location.search).get('lang'),s;try{s=localStorage.getItem('uhoj-lang')||localStorage.getItem('lang')}catch(e){}
+document.documentElement.lang=(q==='en'||q==='id')?q:(s==='en'?'en':'id')})()</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Schibsted+Grotesk:wght@400;500;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="uhoj.css">
+<style>.step ul,.step ol{margin:0 0 20px 22px;max-width:66ch}.step img{max-width:100%;height:auto}.step .shot{margin:0 0 20px}.step .shot img{aspect-ratio:auto}@media (max-width:760px){.guide{grid-template-columns:minmax(0,1fr)}}</style>
+<style>.L{display:contents}html[lang="id"] .L[data-l="en"],html[lang="en"] .L[data-l="id"]{display:none!important}
+.lang{display:inline-flex;gap:4px}.lang button{font:600 14px var(--sans);min-width:44px;min-height:44px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);cursor:pointer}
+.lang button[aria-pressed="true"]{background:var(--green);border-color:var(--green);color:#fff}
+.top .lang{margin-left:8px}</style>
+</head>
+<body data-title-id="UHOJ: deck dan panduan" data-title-en="UHOJ: deck and guides">
+<header class="top"><div class="w"><div class="L" data-l="id" lang="id"><img src="assets/logo.png" alt="Lambang Universitas Hasanuddin"></div><div class="L" data-l="en" lang="en"><img src="assets/logo.png" alt="Universitas Hasanuddin crest"></div><a href="index.html" data-keep="index.html">UHOJ</a><a class="nav" href="deck.html" data-keep="deck.html" data-id="Buka deck" data-en="Open the deck">Buka deck</a><span class="lang" role="group" data-aria-id="Bahasa" data-aria-en="Language"><button type="button" value="en" lang="en">EN</button><button type="button" value="id" lang="id">ID</button></span></div></header>
+<main class="w">
+<div class="L" data-l="id" lang="id"><section class="intro"><h1>Latihan dan ujian pemrograman, dinilai otomatis.</h1><p>Unhas Online Judge, dikembangkan oleh asisten mata kuliah, menerima kode mahasiswa, menjalankannya terhadap test case, lalu mengembalikan verdict. Mendukung Safe Exam Browser dan membuat konfigurasinya.</p><div class="run" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></div></section>
+<div class="decks"><a class="deck" href="deck.html"><h2>Deck portofolio</h2><p>Apa yang dibangun, bagaimana cara kerjanya, dan di mana sudah dipakai.</p><span class="go">Buka deck</span></a><div><h2>Panduan per peran</h2><ul class="roles"><li><a href="panduan-mahasiswa.html"><strong>Mahasiswa</strong><span>Masuk, mengirim jawaban, membaca verdict</span><em>Baca</em></a></li><li><a href="panduan-dosen.html"><strong>Dosen dan admin</strong><span>Akun, soal, contest, nilai</span><em>Baca</em></a></li><li><a href="panduan-server.html"><strong>Pengelola server</strong><span>Pemasangan, keamanan dasar, cadangan</span><em>Baca</em></a></li></ul></div></div>
+<footer class="origin"><p><b>Randy Kamal</b>, Asisten Mata Kuliah Pemrograman Script dan Pemrograman Berbasis Objek. <a href="https://github.com/rnrran">github.com/rnrran</a></p><p>UHOJ dibangun di atas <a href="https://github.com/QingdaoU/OnlineJudge">QingdaoU/OnlineJudge</a> (lisensi MIT). Inti penilaian, contest, peringkat, dan panel admin berasal dari proyek tersebut.</p></footer></div><div class="L" data-l="en" lang="en"><section class="intro"><h1>Programming practice and exams, graded automatically.</h1><p>Unhas Online Judge, developed by a teaching assistant, takes students&#8217; code, runs it against test cases, and returns a verdict. It supports Safe Exam Browser and generates its configuration.</p><div class="run" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></div></section>
+<div class="decks"><a class="deck" href="deck.html"><h2>Portfolio deck</h2><p>What was built, how it works, and where it has been used.</p><span class="go">Open the deck</span></a><div><h2>Guides by role</h2><ul class="roles"><li><a href="panduan-mahasiswa.html"><strong>Students (in Indonesian)</strong><span>Signing in, submitting, reading verdicts</span><em>Read</em></a></li><li><a href="panduan-dosen.html"><strong>Lecturers and admins (in Indonesian)</strong><span>Accounts, problems, contests, scores</span><em>Read</em></a></li><li><a href="panduan-server.html"><strong>Server operators (in Indonesian)</strong><span>Installation, basic security, backups</span><em>Read</em></a></li></ul></div></div>
+<footer class="origin"><p><b>Randy Kamal</b>, Teaching Assistant, Script Programming and Object-Oriented Programming. <a href="https://github.com/rnrran">github.com/rnrran</a></p><p>UHOJ is built on <a href="https://github.com/QingdaoU/OnlineJudge">QingdaoU/OnlineJudge</a> (MIT license). The core judging, contests, rankings, and admin panel come from that project.</p></footer></div>
+</main>
+<script>(function(){var h=document.documentElement;function set(l){h.lang=l;try{localStorage.setItem('uhoj-lang',l)}catch(e){}
+var u=new URL(location.href);u.searchParams.set('lang',l);history.replaceState(null,'',u)
+document.querySelectorAll('[data-en]').forEach(function(e){e.textContent=e.dataset[l]})
+document.querySelectorAll('[data-aria-en]').forEach(function(e){e.setAttribute('aria-label',e.getAttribute('data-aria-'+l))})
+document.querySelectorAll('[data-keep]').forEach(function(e){e.href=e.dataset.keep+'?lang='+l})
+document.querySelectorAll('.lang button').forEach(function(b){b.setAttribute('aria-pressed',b.value===l)})
+document.title=document.body.getAttribute('data-title-'+l)}
+document.querySelectorAll('.lang button').forEach(function(b){b.onclick=function(){set(b.value)}});set(h.lang)})()</script>
+</body>
+</html>

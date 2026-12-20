@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>UHOJ: panduan pengelola server</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Schibsted+Grotesk:wght@400;500;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="uhoj.css">
+<style>.step ul,.step ol{margin:0 0 20px 22px;max-width:66ch}.step img{max-width:100%;height:auto}.step .shot{margin:0 0 20px}.step .shot img{aspect-ratio:auto}@media (max-width:760px){.guide{grid-template-columns:minmax(0,1fr)}}</style>
+</head>
+<body>
+<header class="top"><div class="w"><img src="assets/logo.png" alt="Lambang Universitas Hasanuddin"><a href="index.html">UHOJ</a><a class="nav" href="index.html">Semua panduan</a></div></header>
+<main class="w"><section class="intro"><h1>Panduan pengelola server</h1><p>Memasang, merawat, dan mencadangkan UHOJ.</p></section>
+<div class="guide"><details class="toc" open><summary>Daftar isi</summary><nav aria-label="Daftar isi"><a href="#gambaran">1. Gambaran sistem</a><a href="#pasang">2. Pasang</a><a href="#amankan">3. Amankan sebelum dipakai</a><a href="#backup">4. Cadangkan</a><a href="#rawat">5. Perbarui dan periksa</a></nav></details><div><section class="step" id="gambaran"><h2>1. Gambaran sistem</h2><p>Empat layanan dijalankan dengan Docker Compose.</p><img src="assets/arsitektur.svg" alt="Diagram arsitektur: browser ke oj-backend, yang memakai PostgreSQL, Redis, dan oj-judge"></section><section class="step" id="pasang"><h2>2. Pasang</h2><p>Siapkan Linux dengan Git, Docker, dan Docker Compose versi 2. Alamat repo diberikan oleh pemilik proyek.</p><pre class="code" tabindex="0">git clone --recursive &lt;alamat-repo&gt; uhoj
+cd uhoj</pre><p><b>Sebelum menyalakan</b>, buat berkas <b>docker-compose.override.yml</b> di folder itu dengan nilai rahasia Anda sendiri. Ganti setiap tanda &lt;...&gt;, misalnya dengan hasil <b>openssl rand -hex 32</b>.</p><pre class="code" tabindex="0">services:
+  oj-postgres:
+    environment:
+      - POSTGRES_PASSWORD=&lt;password-database&gt;
+  oj-backend:
+    environment:
+      - POSTGRES_PASSWORD=&lt;password-database&gt;
+      - JUDGE_SERVER_TOKEN=&lt;token-judge&gt;
+  oj-judge:
+    environment:
+      - TOKEN=&lt;token-judge&gt;</pre><p>Setelah berkas itu tersimpan, nyalakan:</p><pre class="code" tabindex="0">docker compose up -d --build</pre></section><section class="step" id="amankan"><h2>3. Amankan sebelum dipakai</h2><ul><li>Ganti semua nilai bawaan, termasuk password akun admin.</li><li>Pakai sertifikat HTTPS yang sah.</li><li>Buka hanya port web ke jaringan pengguna.</li><li>Perbarui sistem operasi dan Docker secara berkala.</li></ul></section><section class="step" id="backup"><h2>4. Cadangkan</h2><p>Hentikan layanan lebih dulu agar salinan database konsisten.</p><pre class="code" tabindex="0">docker compose stop
+sudo ./backup.sh /lokasi/backup
+docker compose start</pre><p>Salin juga berkas override, karena skrip tidak menyimpannya. Simpan cadangan terenkripsi di luar server dan uji pemulihannya.</p></section><section class="step" id="rawat"><h2>5. Perbarui dan periksa</h2><pre class="code" tabindex="0">git pull
+git submodule update --init --recursive
+docker compose up -d --build</pre><p>Cadangkan dulu sebelum memperbarui. Jika kiriman tetap Pending, buka menu <b>Judge Server</b> di panel admin, lalu periksa <b>docker compose logs oj-judge</b>.</p><figure class="shot"><div class="bar"><span>/admin/judge-server</span><span>data demo</span></div><img src="assets/adm-12-judge-server.png" alt="Judge server berstatus normal, token dan IP disamarkan"></figure><p class="note">Integrasi yang tersedia: pemantauan galat (Sentry) dan analitik kunjungan (Google Analytics).</p></section></div></div></main>
+<script>const t=document.querySelector('.toc'),m=matchMedia('(max-width:760px)'),f=()=>t.open=!m.matches;f();m.addEventListener('change',f);t.addEventListener('click',e=>{if(m.matches&&e.target.closest('a'))t.open=false})</script>
+</body>
+</html>
