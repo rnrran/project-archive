@@ -6,16 +6,50 @@
 <title>UHOJ: deck dan panduan</title>
 <script>(function(){var q=new URLSearchParams(location.search).get('lang'),s;try{s=localStorage.getItem('uhoj-lang')||localStorage.getItem('lang')}catch(e){}
 document.documentElement.lang=(q==='en'||q==='id')?q:(s==='en'?'en':'id')})()</script>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Schibsted+Grotesk:wght@400;500;600;800&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="uhoj.css">
 <style>.step ul,.step ol{margin:0 0 20px 22px;max-width:66ch}.step img{max-width:100%;height:auto}.step .shot{margin:0 0 20px}.step .shot img{aspect-ratio:auto}@media (max-width:760px){.guide{grid-template-columns:minmax(0,1fr)}}</style>
 <style>.L{display:contents}html[lang="id"] .L[data-l="en"],html[lang="en"] .L[data-l="id"]{display:none!important}
 .lang{display:inline-flex;gap:4px}.lang button{font:600 14px var(--sans);min-width:44px;min-height:44px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);cursor:pointer}
 .lang button[aria-pressed="true"]{background:var(--green);border-color:var(--green);color:#fff}
 .top .lang{margin-left:8px}</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;600;700&family=Manrope:wght@400;500;600;700&display=swap">
+<style>.all{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;border:2px dashed currentColor;font:600 14px var(--sans);text-decoration:none;white-space:nowrap}
+.all i{font-style:normal}.hud .all{color:var(--ink);background:transparent;border:2px dashed var(--muted);border-radius:999px;margin-right:14px}
+.top .all{margin-right:6px;color:var(--paper)}.top .w{flex-wrap:wrap;padding-top:8px;padding-bottom:8px}
+@media (max-width:700px){.hud .all span{display:inline}.hud .lang{display:inline-flex}.hud{flex-wrap:wrap}.hud .all{margin-right:auto}.hud .lang{margin-left:auto}}
+:root{--paper:#0E0F0D;--card:#161814;--ink:#ECEDE5;--muted:#A9AD9F;--line:#31352C;--green:#E0B160;--night:#161814;--mist:#A9AD9F;--gold:#E0B160;--sans:Manrope,sans-serif;--mono:Manrope,sans-serif;--stage-bg:#0E0F0D;--slide-bg:#0E0F0D}
+h1,h2,h3{font-family:'Chakra Petch',sans-serif}
+.intro h1{max-width:720px}
+.lang button[aria-pressed="true"]{color:#17130A}.slide.dark{color:var(--ink);background:var(--paper)}
+.slide h2{font-weight:600}.cover::before{content:"";position:absolute;right:-170px;top:110px;width:1000px;height:750px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 600' fill='none'%3E%3Cg stroke='%234A5043' stroke-width='1.5' transform='rotate(-18 400 300)'%3E%3Cellipse cx='400' cy='300' rx='150' ry='66'/%3E%3Cellipse cx='400' cy='300' rx='270' ry='125'/%3E%3Cellipse cx='400' cy='300' rx='390' ry='188'/%3E%3C/g%3E%3Ccircle cx='400' cy='300' r='56' fill='%23E0B160'/%3E%3Ccircle cx='150' cy='330' r='10' fill='%23E0B160'/%3E%3C/svg%3E") no-repeat center/contain}
+.cover>.L>*{position:relative}.cover h1{font-size:150px;max-width:1100px}.cover h1 span{color:var(--gold);display:block}.cover .sub{max-width:800px}.cover .run{display:none}
+.cards>div,.shot{border-radius:20px;border:1px solid var(--line)}.shot .bar{border-bottom:1px solid var(--line)}
+.split li{border:0;position:relative;padding:14px 0 14px 44px}.split li::before{content:"";position:absolute;left:6px;top:32px;width:14px;height:14px;border-radius:50%;background:var(--gold)}
+.split ul{border-left:2px solid #4A5043;margin-left:12px}.split li::before{left:-8px}
+.photos img{border-radius:20px;border:1px solid var(--line)}.photos figcaption{color:var(--ink)}
+.arch h2,.head h2{color:var(--gold)}
+.top{background:var(--paper);border-bottom:1px solid var(--line);color:var(--ink)}.top a,.top .all{color:var(--ink)}
+body{background-color:var(--paper)}.intro{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 600' fill='none'%3E%3Cg stroke='%234A5043' stroke-width='1.5' transform='rotate(-18 400 300)'%3E%3Cellipse cx='400' cy='300' rx='150' ry='66'/%3E%3Cellipse cx='400' cy='300' rx='270' ry='125'/%3E%3Cellipse cx='400' cy='300' rx='390' ry='188'/%3E%3C/g%3E%3Ccircle cx='400' cy='300' r='56' fill='%23E0B160'/%3E%3Ccircle cx='150' cy='330' r='10' fill='%23E0B160'/%3E%3C/svg%3E") no-repeat right -150px center/460px}
+.deck{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:20px}.deck .go{border-radius:999px;color:#17130A}
+.roles{border-top-color:var(--gold)}.intro .run i{height:4px}
+.note{border-radius:20px}.code{background:#161814;border:1px solid var(--line)}
+@media (max-width:760px){.intro{background:none}}
+@media screen and (max-width:700px) and (orientation:portrait){.cover h1{font-size:46px}.cover::before{display:none}}
+
+.code{color:var(--ink);font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-variant-ligatures:none}
+.hint{display:none;font-size:14px;color:var(--muted);margin-bottom:8px}
+@media (max-width:700px){.hint{display:block}}
+.top .all{margin-right:6px}
+a:focus-visible,button:focus-visible,summary:focus-visible,pre:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.diagram{display:block;overflow-x:auto;margin-bottom:20px}.diagram img{display:block;width:100%}
+@media (max-width:700px){.diagram img{min-width:720px;max-width:none}}
+@media screen and (max-width:700px) and (orientation:portrait){.arch picture img{height:auto;max-height:none;max-width:420px;margin:0 auto}.slide.cover{justify-content:flex-start!important;min-height:0;gap:32px;padding-bottom:48px}}
+@media print{*{-webkit-print-color-adjust:exact;print-color-adjust:exact}.hud{display:none!important}.slide>.L>*{animation:none!important}}
+</style>
 </head>
 <body data-title-id="UHOJ: deck dan panduan" data-title-en="UHOJ: deck and guides">
-<header class="top"><div class="w"><div class="L" data-l="id" lang="id"><img src="assets/logo.png" alt="Lambang Universitas Hasanuddin"></div><div class="L" data-l="en" lang="en"><img src="assets/logo.png" alt="Universitas Hasanuddin crest"></div><a href="index.html" data-keep="index.html">UHOJ</a><a class="nav" href="deck.html" data-keep="deck.html" data-id="Buka deck" data-en="Open the deck">Buka deck</a><span class="lang" role="group" data-aria-id="Bahasa" data-aria-en="Language"><button type="button" value="en" lang="en">EN</button><button type="button" value="id" lang="id">ID</button></span></div></header>
+<header class="top"><div class="w"><a class="all " href="../" data-keep="../"><i aria-hidden="true">&larr;</i> <span data-id="Semua proyek" data-en="All projects">Semua proyek</span></a><div class="L" data-l="id" lang="id"><img src="assets/logo.png" alt="Lambang Universitas Hasanuddin"></div><div class="L" data-l="en" lang="en"><img src="assets/logo.png" alt="Universitas Hasanuddin crest"></div><a href="index.html" data-keep="index.html">UHOJ</a><a class="nav" href="deck.html" data-keep="deck.html" data-id="Buka deck" data-en="Open the deck">Buka deck</a><span class="lang" role="group" data-aria-id="Bahasa" data-aria-en="Language"><button type="button" value="en" lang="en">EN</button><button type="button" value="id" lang="id">ID</button></span></div></header>
 <main class="w">
 <div class="L" data-l="id" lang="id"><section class="intro"><h1>Latihan dan ujian pemrograman, dinilai otomatis.</h1><p>Unhas Online Judge, dikembangkan oleh asisten mata kuliah, menerima kode mahasiswa, menjalankannya terhadap test case, lalu mengembalikan verdict. Mendukung Safe Exam Browser dan membuat konfigurasinya.</p><div class="run" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></div></section>
 <div class="decks"><a class="deck" href="deck.html"><h2>Deck portofolio</h2><p>Apa yang dibangun, bagaimana cara kerjanya, dan di mana sudah dipakai.</p><span class="go">Buka deck</span></a><div><h2>Panduan per peran</h2><ul class="roles"><li><a href="panduan-mahasiswa.html"><strong>Mahasiswa</strong><span>Masuk, mengirim jawaban, membaca verdict</span><em>Baca</em></a></li><li><a href="panduan-dosen.html"><strong>Dosen dan admin</strong><span>Akun, soal, contest, nilai</span><em>Baca</em></a></li><li><a href="panduan-server.html"><strong>Pengelola server</strong><span>Pemasangan, keamanan dasar, cadangan</span><em>Baca</em></a></li></ul></div></div>
@@ -23,13 +57,13 @@ document.documentElement.lang=(q==='en'||q==='id')?q:(s==='en'?'en':'id')})()</s
 <div class="decks"><a class="deck" href="deck.html"><h2>Portfolio deck</h2><p>What was built, how it works, and where it has been used.</p><span class="go">Open the deck</span></a><div><h2>Guides by role</h2><ul class="roles"><li><a href="panduan-mahasiswa.html"><strong>Students (in Indonesian)</strong><span>Signing in, submitting, reading verdicts</span><em>Read</em></a></li><li><a href="panduan-dosen.html"><strong>Lecturers and admins (in Indonesian)</strong><span>Accounts, problems, contests, scores</span><em>Read</em></a></li><li><a href="panduan-server.html"><strong>Server operators (in Indonesian)</strong><span>Installation, basic security, backups</span><em>Read</em></a></li></ul></div></div>
 <footer class="origin"><p><b>Randy Kamal</b>, Teaching Assistant, Script Programming and Object-Oriented Programming. <a href="https://github.com/rnrran">github.com/rnrran</a></p><p>UHOJ is built on <a href="https://github.com/QingdaoU/OnlineJudge">QingdaoU/OnlineJudge</a> (MIT license). The core judging, contests, rankings, and admin panel come from that project.</p></footer></div>
 </main>
-<script>(function(){var h=document.documentElement;function set(l){h.lang=l;try{localStorage.setItem('uhoj-lang',l)}catch(e){}
+<script>(function(){var h=document.documentElement;function set(l,keep){h.lang=l;try{if(keep)localStorage.setItem('uhoj-lang',l)}catch(e){}
 var u=new URL(location.href);u.searchParams.set('lang',l);history.replaceState(null,'',u)
 document.querySelectorAll('[data-en]').forEach(function(e){e.textContent=e.dataset[l]})
 document.querySelectorAll('[data-aria-en]').forEach(function(e){e.setAttribute('aria-label',e.getAttribute('data-aria-'+l))})
 document.querySelectorAll('[data-keep]').forEach(function(e){e.href=e.dataset.keep+'?lang='+l})
 document.querySelectorAll('.lang button').forEach(function(b){b.setAttribute('aria-pressed',b.value===l)})
 document.title=document.body.getAttribute('data-title-'+l)}
-document.querySelectorAll('.lang button').forEach(function(b){b.onclick=function(){set(b.value)}});set(h.lang)})()</script>
+document.querySelectorAll('.lang button').forEach(function(b){b.onclick=function(){set(b.value,true)}});set(h.lang,new URLSearchParams(location.search).has('lang'))})()</script>
 </body>
 </html>

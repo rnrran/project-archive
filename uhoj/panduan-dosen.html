@@ -5,15 +5,51 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>UHOJ: panduan dosen dan admin</title>
 
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Schibsted+Grotesk:wght@400;500;600;800&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="uhoj.css">
 <style>.step ul,.step ol{margin:0 0 20px 22px;max-width:66ch}.step img{max-width:100%;height:auto}.step .shot{margin:0 0 20px}.step .shot img{aspect-ratio:auto}@media (max-width:760px){.guide{grid-template-columns:minmax(0,1fr)}}</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;600;700&family=Manrope:wght@400;500;600;700&display=swap">
+<style>.all{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;border:2px dashed currentColor;font:600 14px var(--sans);text-decoration:none;white-space:nowrap}
+.all i{font-style:normal}.hud .all{color:var(--ink);background:transparent;border:2px dashed var(--muted);border-radius:999px;margin-right:14px}
+.top .all{margin-right:6px;color:var(--paper)}.top .w{flex-wrap:wrap;padding-top:8px;padding-bottom:8px}
+@media (max-width:700px){.hud .all span{display:inline}.hud .lang{display:inline-flex}.hud{flex-wrap:wrap}.hud .all{margin-right:auto}.hud .lang{margin-left:auto}}
+:root{--paper:#0E0F0D;--card:#161814;--ink:#ECEDE5;--muted:#A9AD9F;--line:#31352C;--green:#E0B160;--night:#161814;--mist:#A9AD9F;--gold:#E0B160;--sans:Manrope,sans-serif;--mono:Manrope,sans-serif;--stage-bg:#0E0F0D;--slide-bg:#0E0F0D}
+h1,h2,h3{font-family:'Chakra Petch',sans-serif}
+.intro h1{max-width:720px}
+.lang button[aria-pressed="true"]{color:#17130A}.slide.dark{color:var(--ink);background:var(--paper)}
+.slide h2{font-weight:600}.cover::before{content:"";position:absolute;right:-170px;top:110px;width:1000px;height:750px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 600' fill='none'%3E%3Cg stroke='%234A5043' stroke-width='1.5' transform='rotate(-18 400 300)'%3E%3Cellipse cx='400' cy='300' rx='150' ry='66'/%3E%3Cellipse cx='400' cy='300' rx='270' ry='125'/%3E%3Cellipse cx='400' cy='300' rx='390' ry='188'/%3E%3C/g%3E%3Ccircle cx='400' cy='300' r='56' fill='%23E0B160'/%3E%3Ccircle cx='150' cy='330' r='10' fill='%23E0B160'/%3E%3C/svg%3E") no-repeat center/contain}
+.cover>.L>*{position:relative}.cover h1{font-size:150px;max-width:1100px}.cover h1 span{color:var(--gold);display:block}.cover .sub{max-width:800px}.cover .run{display:none}
+.cards>div,.shot{border-radius:20px;border:1px solid var(--line)}.shot .bar{border-bottom:1px solid var(--line)}
+.split li{border:0;position:relative;padding:14px 0 14px 44px}.split li::before{content:"";position:absolute;left:6px;top:32px;width:14px;height:14px;border-radius:50%;background:var(--gold)}
+.split ul{border-left:2px solid #4A5043;margin-left:12px}.split li::before{left:-8px}
+.photos img{border-radius:20px;border:1px solid var(--line)}.photos figcaption{color:var(--ink)}
+.arch h2,.head h2{color:var(--gold)}
+.top{background:var(--paper);border-bottom:1px solid var(--line);color:var(--ink)}.top a,.top .all{color:var(--ink)}
+body{background-color:var(--paper)}.intro{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 600' fill='none'%3E%3Cg stroke='%234A5043' stroke-width='1.5' transform='rotate(-18 400 300)'%3E%3Cellipse cx='400' cy='300' rx='150' ry='66'/%3E%3Cellipse cx='400' cy='300' rx='270' ry='125'/%3E%3Cellipse cx='400' cy='300' rx='390' ry='188'/%3E%3C/g%3E%3Ccircle cx='400' cy='300' r='56' fill='%23E0B160'/%3E%3Ccircle cx='150' cy='330' r='10' fill='%23E0B160'/%3E%3C/svg%3E") no-repeat right -150px center/460px}
+.deck{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:20px}.deck .go{border-radius:999px;color:#17130A}
+.roles{border-top-color:var(--gold)}.intro .run i{height:4px}
+.note{border-radius:20px}.code{background:#161814;border:1px solid var(--line)}
+@media (max-width:760px){.intro{background:none}}
+@media screen and (max-width:700px) and (orientation:portrait){.cover h1{font-size:46px}.cover::before{display:none}}
+
+.code{color:var(--ink);font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-variant-ligatures:none}
+.hint{display:none;font-size:14px;color:var(--muted);margin-bottom:8px}
+@media (max-width:700px){.hint{display:block}}
+.top .all{margin-right:6px}
+a:focus-visible,button:focus-visible,summary:focus-visible,pre:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.diagram{display:block;overflow-x:auto;margin-bottom:20px}.diagram img{display:block;width:100%}
+@media (max-width:700px){.diagram img{min-width:720px;max-width:none}}
+@media screen and (max-width:700px) and (orientation:portrait){.arch picture img{height:auto;max-height:none;max-width:420px;margin:0 auto}.slide.cover{justify-content:flex-start!important;min-height:0;gap:32px;padding-bottom:48px}}
+@media print{*{-webkit-print-color-adjust:exact;print-color-adjust:exact}.hud{display:none!important}.slide>.L>*{animation:none!important}}
+</style>
 </head>
 <body>
-<header class="top"><div class="w"><img src="assets/logo.png" alt="Lambang Universitas Hasanuddin"><a href="index.html">UHOJ</a><a class="nav" href="index.html">Semua panduan</a></div></header>
+<header class="top"><div class="w"><a class="all " href="../" data-keep="../"><i aria-hidden="true">&larr;</i> <span data-id="Semua proyek" data-en="All projects">Semua proyek</span></a><img src="assets/logo.png" alt="Lambang Universitas Hasanuddin"><a href="index.html">UHOJ</a><a class="nav" href="index.html">Semua panduan</a></div></header>
 <main class="w"><section class="intro"><h1>Panduan dosen dan admin</h1><p>Menyiapkan kelas, soal, contest, dan mengambil nilai. Panel admin ada di alamat UHOJ diikuti /admin.</p></section>
 <div class="guide"><details class="toc" open><summary>Daftar isi</summary><nav aria-label="Daftar isi"><a href="#akun">1. Buat akun peserta</a><a href="#soal">2. Siapkan soal</a><a href="#contest">3. Buat contest</a><a href="#ujian">4. Siapkan ujian</a><a href="#nilai">5. Ambil nilai dan jawaban</a></nav></details><div><section class="step" id="akun"><h2>1. Buat akun peserta</h2><p>Hanya Super Admin, di menu <b>General, User</b>. Impor berkas CSV tanpa baris judul dengan empat kolom. Contoh berikut data karangan.</p><pre class="code" tabindex="0">M001,Ganti-ini-8k2Qp,m001@contoh.invalid,Mahasiswa Satu
 M002,Ganti-ini-3xWn7,m002@contoh.invalid,Mahasiswa Dua</pre><ul><li>Username maksimal 32 karakter.</li><li>Satu baris salah atau username ganda membatalkan seluruh impor.</li><li>Pakai password acak yang berbeda untuk tiap orang, dan jangan simpan berkasnya di folder bersama.</li></ul><figure class="shot"><div class="bar"><span>/admin/user</span><span>data demo</span></div><img src="assets/adm-03-import-user.png" alt="Pratinjau impor pengguna dengan data karangan"></figure></section><section class="step" id="soal"><h2>2. Siapkan soal</h2><p>Buat lewat <b>Problem, Create Problem</b>, atau impor lewat <b>Export/Import Problem</b>. Data uji diunggah sebagai ZIP berisi pasangan 1.in dan 1.out, 2.in dan 2.out, dan seterusnya, mulai dari 1 tanpa loncatan.</p><p class="note">Soal hasil impor tersembunyi dan tingkat kesulitannya Mid. Aktifkan, lalu periksa tingkat dan bahasanya.</p><figure class="shot"><div class="bar"><span>/admin/problem/batch_ops</span><span>data demo</span></div><img src="assets/adm-07-soal-import-export.png" alt="Ekspor dan impor soal"></figure><p>Soal contoh bawaan repo memakai aturan ACM tanpa skor per data uji. Di contest OI skornya 0 sampai soal diubah menjadi OI dan diberi skor.</p></section><section class="step" id="contest"><h2>3. Buat contest</h2><ol><li><b>Contest, Create Contest</b>: judul, waktu, aturan ACM atau OI.</li><li>Atur password, rentang IP, dan peringkat real time bila perlu.</li><li>Tambahkan soal, lalu uji dengan akun admin. Kiriman admin contest tidak masuk peringkat.</li></ol><figure class="shot"><div class="bar"><span>/admin/contest</span><span>data demo</span></div><img src="assets/adm-09-contest-edit.png" alt="Formulir contest"></figure><figure class="shot"><div class="bar"><span>/admin/contest</span><span>data demo</span></div><img src="assets/adm-10-contest-soal.png" alt="Daftar soal dalam contest"></figure></section><section class="step" id="ujian"><h2>4. Siapkan ujian</h2><ul><li>Akun peserta sudah dicoba.</li><li>Judge server berstatus normal.</li><li>Solusi acuan sudah diuji terhadap data uji.</li><li>Waktu, password, dan rentang IP sudah benar.</li></ul><p>Super Admin bisa membuat berkas Safe Exam Browser di <b>General, Safe Exam Browser</b>. Cobalah di satu komputer ujian. UHOJ membantu menyiapkan komputer ujian dan membatasi asal jaringan, sedangkan pengawasan tetap di tangan dosen.</p><figure class="shot"><div class="bar"><span>/admin/safe-exam-browser</span><span>data demo</span></div><img src="assets/adm-14-safe-exam-browser.png" alt="Halaman Safe Exam Browser"></figure></section><section class="step" id="nilai"><h2>5. Ambil nilai dan jawaban</h2><p>Di halaman peringkat contest, pilih <b>download csv</b>; hasilnya berkas XLSX. Akun admin dan akun nonaktif tidak disertakan. Di daftar contest, unduh jawaban yang diterima sebagai ZIP, satu berkas per mahasiswa per soal.</p><p class="note">Kiriman contest tidak bisa dinilai ulang dari panel, jadi periksa data uji sebelum ujian.</p></section></div></div></main>
 <script>const t=document.querySelector('.toc'),m=matchMedia('(max-width:760px)'),f=()=>t.open=!m.matches;f();m.addEventListener('change',f);t.addEventListener('click',e=>{if(m.matches&&e.target.closest('a'))t.open=false})</script>
+<script>(function(){function cur(){var q=new URLSearchParams(location.search).get('lang'),s,t;try{s=localStorage.getItem('uhoj-lang');t=localStorage.getItem('lang')}catch(e){}
+return (q==='en'||q==='id')?q:((s||t)==='en'?'en':'id')}var l=cur();document.querySelectorAll('.all').forEach(function(a){a.href='../?lang='+l;a.querySelector('span').textContent=l==='en'?'All projects':'Semua proyek'})})()</script>
 </body>
 </html>
