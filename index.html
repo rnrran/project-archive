@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="dark">
-<title>Pitch deck: daftar proyek</title>
+<title>Arsip Proyek</title>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@300;400;600;700&family=Manrope:wght@400;500;600;700&display=swap">
 <style>
@@ -89,8 +89,8 @@ header{position:relative}
   <button type="button" value="en" aria-pressed="false" aria-label="EN, English">EN</button>
 </div></div>
 <header>
-<h1 data-en="Pitch decks">Pitch deck</h1>
-<p class="lead" data-en="Project list. Pick one to open its materials.">Daftar proyek. Pilih satu untuk membuka materinya.</p>
+<h1 data-en="Project Archive">Arsip Proyek</h1>
+<p class="lead" data-en="Projects I designed and built. Pick one to see its materials.">Proyek yang saya rancang dan bangun. Pilih satu untuk melihat materinya.</p>
 <p class="note" hidden>Decks are in Indonesian</p>
 </header>
 <!-- Proyek baru: salin satu blok <li>. Teks Indonesia di isi elemen, Inggris di data-en. Ganti href, id, gambar, sampul. Halaman (6 proyek) dihitung otomatis. -->
@@ -168,7 +168,7 @@ for(let n=1;n<=max;n++){const b=document.createElement('button');b.type='button'
 function paint(){
   const en=lang==='en',a=(page-1)*PER,z=Math.min(page*PER,total),from=total?a+1:0;
   document.documentElement.lang=lang;
-  document.title=en?'Pitch decks: project list':'Pitch deck: daftar proyek';
+  document.title=en?'Project Archive':'Arsip Proyek';
   texts.forEach(e=>e.textContent=en?e.dataset.en:e.dataset.id);
   labels.forEach(e=>e.setAttribute('aria-label',en?e.dataset.enLabel:e.dataset.idLabel));
   $('.note').hidden=!en;
