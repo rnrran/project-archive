@@ -19,14 +19,14 @@ Projects I designed and built. Pick one to see its materials.
 <a href="https://rnrran.github.io/project-archive/autoflow/"><img src="assets/cover-autoflow.png" width="49%" alt="AutoFlow: Auto repair shop system in one app."></a>
 <a href="https://rnrran.github.io/project-archive/rambu/"><img src="assets/cover-rambu.png" width="49%" alt="Rambu: Contractor EHS training registration and analysis for HSSER."></a>
 <a href="https://rnrran.github.io/project-archive/uhoj/"><img src="assets/cover-uhoj.png" width="49%" alt="UHOJ: Programming practice and exams, graded automatically."></a>
-<a href="https://rnrran.github.io/project-archive/engimove/"><img src="assets/cover-engimove.png" width="49%" alt="Engimove: Live map tracking for Unhas electric cars."></a>
+<a href="https://rnrran.github.io/project-archive/engimove/"><img src="assets/cover-engimove.png" width="49%" alt="Engimove: Live map tracking for 10 electric cars on the Tamalanrea campus."></a>
 </p>
 
 - **[COBIG Tour](https://rnrran.github.io/project-archive/cobig-tour/)**: Umrah and Hajj sales system. 10 materials.
 - **[AutoFlow](https://rnrran.github.io/project-archive/autoflow/)**: Auto repair shop system in one app. 22-slide deck.
 - **[Rambu](https://rnrran.github.io/project-archive/rambu/)**: Contractor EHS training registration and analysis for HSSER. 18-slide deck.
 - **[UHOJ](https://rnrran.github.io/project-archive/uhoj/)**: Programming practice and exams, graded automatically. 12-slide deck and 3 guides.
-- **[Engimove](https://rnrran.github.io/project-archive/engimove/)**: Live map tracking for Unhas electric cars. 2 decks, 20 slides.
+- **[Engimove](https://rnrran.github.io/project-archive/engimove/)**: Live map tracking for 10 electric cars on the Tamalanrea campus. 2 decks, 31 slides.
 
 The UHOJ and Engimove decks are available in English. English versions of the other decks are coming soon.
 

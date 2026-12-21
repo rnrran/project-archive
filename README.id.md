@@ -19,14 +19,14 @@ Proyek yang saya rancang dan bangun. Pilih satu untuk melihat materinya.
 <a href="https://rnrran.github.io/project-archive/autoflow/"><img src="assets/cover-autoflow.png" width="49%" alt="AutoFlow: Sistem bengkel dalam satu aplikasi."></a>
 <a href="https://rnrran.github.io/project-archive/rambu/"><img src="assets/cover-rambu.png" width="49%" alt="Rambu: Registrasi dan analisis training EHS kontraktor untuk HSSER."></a>
 <a href="https://rnrran.github.io/project-archive/uhoj/"><img src="assets/cover-uhoj.png" width="49%" alt="UHOJ: Latihan dan ujian pemrograman, dinilai otomatis."></a>
-<a href="https://rnrran.github.io/project-archive/engimove/"><img src="assets/cover-engimove.png" width="49%" alt="Engimove: Pelacakan mobil listrik Unhas di peta secara langsung."></a>
+<a href="https://rnrran.github.io/project-archive/engimove/"><img src="assets/cover-engimove.png" width="49%" alt="Engimove: Pelacakan 10 mobil listrik kampus Tamalanrea di peta secara langsung."></a>
 </p>
 
 - **[COBIG Tour](https://rnrran.github.io/project-archive/cobig-tour/)**: Sistem penjualan umrah dan haji. 10 materi.
 - **[AutoFlow](https://rnrran.github.io/project-archive/autoflow/)**: Sistem bengkel dalam satu aplikasi. Deck 22 slide.
 - **[Rambu](https://rnrran.github.io/project-archive/rambu/)**: Registrasi dan analisis training EHS kontraktor untuk HSSER. Deck 18 slide.
 - **[UHOJ](https://rnrran.github.io/project-archive/uhoj/)**: Latihan dan ujian pemrograman, dinilai otomatis. Deck 12 slide dan 3 panduan.
-- **[Engimove](https://rnrran.github.io/project-archive/engimove/)**: Pelacakan mobil listrik Unhas di peta secara langsung. 2 deck, 20 slide.
+- **[Engimove](https://rnrran.github.io/project-archive/engimove/)**: Pelacakan 10 mobil listrik kampus Tamalanrea di peta secara langsung. 2 deck, 31 slide.
 
 ## Peta jalur
 
