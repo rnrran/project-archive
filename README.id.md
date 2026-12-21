@@ -26,7 +26,7 @@ Proyek yang saya rancang dan bangun. Pilih satu untuk melihat materinya.
 - **[AutoFlow](https://rnrran.github.io/project-archive/autoflow/)**: Sistem bengkel dalam satu aplikasi. Deck 22 slide.
 - **[Rambu](https://rnrran.github.io/project-archive/rambu/)**: Registrasi dan analisis training EHS kontraktor untuk HSSER. Deck 18 slide.
 - **[UHOJ](https://rnrran.github.io/project-archive/uhoj/)**: Latihan dan ujian pemrograman, dinilai otomatis. Deck 12 slide dan 3 panduan.
-- **[Engimove](https://rnrran.github.io/project-archive/engimove/)**: Pelacakan 10 mobil listrik kampus Tamalanrea di peta secara langsung. 2 deck, 31 slide.
+- **[Engimove](https://rnrran.github.io/project-archive/engimove/)**: Pelacakan 10 mobil listrik kampus Tamalanrea di peta secara langsung. 2 deck dan 3 panduan.
 
 ## Peta jalur
 

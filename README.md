@@ -26,7 +26,7 @@ Projects I designed and built. Pick one to see its materials.
 - **[AutoFlow](https://rnrran.github.io/project-archive/autoflow/)**: Auto repair shop system in one app. 22-slide deck.
 - **[Rambu](https://rnrran.github.io/project-archive/rambu/)**: Contractor EHS training registration and analysis for HSSER. 18-slide deck.
 - **[UHOJ](https://rnrran.github.io/project-archive/uhoj/)**: Programming practice and exams, graded automatically. 12-slide deck and 3 guides.
-- **[Engimove](https://rnrran.github.io/project-archive/engimove/)**: Live map tracking for 10 electric cars on the Tamalanrea campus. 2 decks, 31 slides.
+- **[Engimove](https://rnrran.github.io/project-archive/engimove/)**: Live map tracking for 10 electric cars on the Tamalanrea campus. 2 decks and 3 guides.
 
 The UHOJ and Engimove decks are available in English. English versions of the other decks are coming soon.
 
